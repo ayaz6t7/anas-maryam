@@ -6,6 +6,7 @@
 <meta name="description" content="Anas & Maryam are getting engaged. 26 December 2026.">
 <meta property="og:title" content="Anas & Maryam | Engagement Ceremony">
 <meta property="og:description" content="You are warmly invited. Open the card to reveal the date.">
+<meta property="og:image" content="https://ayaz6t7.github.io/anas-maryam/img/couple.jpg">
 <meta name="theme-color" content="#1a0b2e">
 <title>Anas &amp; Maryam</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,9 +63,17 @@ h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:clamp(
 .names{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(52px,10vw,120px);line-height:1.05;letter-spacing:-.01em;margin:0}
 .names .amp{font-size:.7em;font-style:italic;font-weight:500;display:inline-block;margin:0 .12em}
 .sub{font-size:clamp(19px,2.4vw,24px);font-style:italic;margin:0}
-.scene{position:relative;width:min(680px,100%,max(300px,calc((100svh - 360px)*1.2)));margin:0 auto;aspect-ratio:600/500;will-change:transform}
+.scene{position:relative;width:min(460px,100%,max(260px,calc((100svh - 420px)*.8)));margin:10px auto 0;aspect-ratio:4/5;will-change:transform}
+.arch-frame{position:relative;height:100%;padding:8px;border:2px solid var(--gold);border-radius:50% 50% 18px 18px/32% 32% 18px 18px;background:linear-gradient(160deg,var(--gold3),var(--plum));box-shadow:0 0 50px -10px rgba(216,178,90,.6);animation:rise 1.6s .3s cubic-bezier(.2,.8,.2,1) both,frameglow 4s ease-in-out infinite}
+@keyframes frameglow{50%{box-shadow:0 0 80px -6px rgba(216,178,90,.85)}}
+.arch-frame .ph{position:relative;height:100%;overflow:hidden;border-radius:50% 50% 12px 12px/31% 31% 12px 12px;background:var(--plum)}
+.arch-frame img{width:100%;height:100%;object-fit:cover;display:block;animation:kenburns 16s ease-in-out infinite alternate}
+@keyframes kenburns{to{transform:scale(1.1) translateY(-2%)}}
+.arch-frame .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,240,200,.35) 50%,transparent 65%);transform:translateX(-120%);animation:sweep 5s 2s ease-in-out infinite}
+@keyframes sweep{40%,100%{transform:translateX(120%)}}
+.portrait .arch-frame{height:auto;aspect-ratio:4/5;animation:frameglow 4s ease-in-out infinite}
 .scene svg{position:relative;width:100%;height:100%;display:block;overflow:visible}
-.scene .mandala{position:absolute;left:50%;top:44%;width:120%;height:auto;aspect-ratio:1;translate:-50% -50%;opacity:.2;animation:spin 80s linear infinite;pointer-events:none}
+.scene .mandala{position:absolute;left:50%;top:50%;width:165%;height:auto;aspect-ratio:1;translate:-50% -50%;opacity:.2;animation:spin 80s linear infinite;pointer-events:none}
 @keyframes spin{to{rotate:360deg}}
 .couple{animation:rise 1.6s .3s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(30px)}}
@@ -191,21 +200,7 @@ footer p{margin:.3em 0}
   <div class="ribbon"><small>You are warmly invited to the</small>Engagement Ceremony</div>
   <div class="scene">
     <svg class="mandala" id="mandala" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
-    <svg viewBox="0 0 600 500" aria-label="Illustration of Anas and Maryam under a golden arch">
-      <ellipse cx="300" cy="270" rx="260" ry="230" fill="url(#gGlow)"/>
-      <path class="arch" d="M70 500V240Q70 130 300 40Q530 130 530 240V500" fill="none" stroke="url(#gGold)" stroke-width="4"/>
-      <path class="arch" d="M92 500V246Q92 148 300 64Q508 148 508 246V500" fill="none" stroke="url(#gGold)" stroke-width="1.5" opacity=".6"/>
-      <g fill="url(#gGold)" opacity=".85"><circle cx="300" cy="40" r="8"/><circle cx="70" cy="240" r="5"/><circle cx="530" cy="240" r="5"/></g>
-      <g class="couple">
-        <use href="#groom" x="128" y="100" width="200" height="400"/>
-        <use href="#bride" x="272" y="100" width="200" height="400"/>
-      </g>
-      <g class="ring">
-        <circle cx="300" cy="176" r="18" fill="none" stroke="url(#gGold)" stroke-width="6"/>
-        <path d="M300 146l9 10-9 8-9-8z" fill="#efe6ff" stroke="#fff" stroke-width="1"/>
-        <path d="M322 140l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#f6e3a1"/>
-      </g>
-    </svg>
+    <div class="arch-frame"><div class="ph"><img src="img/couple.jpg" alt="Anas and Maryam in purple and gold under a flower arch"></div></div>
   </div>
   <a class="cue" href="#date"><b>Scroll down to reveal the date</b><span class="chev" aria-hidden="true"><i></i><i></i><i></i></span></a>
 </header>
@@ -240,11 +235,11 @@ footer p{margin:.3em 0}
     <h2 class="gold" data-r="zoom">Dulha &amp; Dulhan</h2>
     <div class="pair">
       <div class="card portrait" data-r="left">
-        <svg viewBox="0 0 300 420" aria-label="Portrait of the groom, Anas"><use href="#archFrame"/><use href="#groom" x="40" y="40" width="220" height="380"/></svg>
+        <div class="arch-frame"><div class="ph"><img src="img/groom.jpg" alt="Anas in a purple sherwani and gold safa" loading="lazy"></div></div>
         <h3 class="gold">Anas</h3><p>The groom</p>
       </div>
       <div class="card portrait" data-r="right" style="transition-delay:.2s">
-        <svg viewBox="0 0 300 420" aria-label="Portrait of the bride, Maryam"><use href="#archFrame"/><use href="#bride" x="40" y="40" width="220" height="380"/></svg>
+        <div class="arch-frame"><div class="ph"><img src="img/bride.jpg" alt="Maryam in a purple and gold lehenga" loading="lazy"></div></div>
         <h3 class="gold">Maryam</h3><p>The bride</p>
       </div>
     </div>
